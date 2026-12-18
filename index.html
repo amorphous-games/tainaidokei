@@ -204,7 +204,9 @@ function over(){
   $('om').textContent=`あと${L.miss.toFixed(2)}秒でセーフだった`;
   $('ob').textContent=nb&&c?'ベスト更新！':`ベスト ${st.best}段`;
   const txt=`体内時計クライム ${c}段で落ちた…\n${L.g}秒を${L.t.toFixed(2)}秒で止めた（あと${L.miss.toFixed(2)}秒）\n#体内時計クライム`;
-  $('share').href='https://x.com/intent/tweet?text='+encodeURIComponent(txt);
+  let top=false;try{top=window.top===window}catch(e){}
+  const url=top&&/^https?:/.test(location.protocol)?location.origin+location.pathname:'';
+  $('share').href='https://x.com/intent/tweet?text='+encodeURIComponent(txt)+(url?'&url='+encodeURIComponent(url):'');
   setS('over');$('again').focus({preventScroll:true});
 }
 $('again').addEventListener('click',()=>{au();click();start()});
